@@ -1,0 +1,26 @@
+# VisDrone2019-DET Dataset Configuration
+# For use with FCA-YOLO and Ultralytics YOLO11
+#
+# Download: https://github.com/VisDrone/VisDrone-Dataset
+# Set the 'path' below to your local VisDrone root directory.
+
+path: ./datasets/VisDrone   # root dataset dir (change this!)
+train: VisDrone2019-DET-train/images
+val:   VisDrone2019-DET-val/images
+test:  VisDrone2019-DET-test-dev/images
+
+# Number of classes
+nc: 10
+
+# Class names (VisDrone2019 10 object categories)
+names:
+  0:  pedestrian
+  1:  people
+  2:  bicycle
+  3:  car
+  4:  van
+  5:  truck
+  6:  tricycle
+  7:  awning-tricycle
+  8:  bus
+  9:  motor
