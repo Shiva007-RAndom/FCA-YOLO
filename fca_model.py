@@ -38,12 +38,11 @@ from modules import (   # noqa: E402
     FCA_Neck,
 )
 
+# Replace the try block in fca_model.py with this:
 try:
-    from ultralytics.nn.tasks import attempt_load_weights
-    from ultralytics.nn import modules as ult_modules
+    import ultralytics.nn.tasks as tasks_module
+    import ultralytics.nn.modules as nn_module
 
-    # Inject our custom classes into the Ultralytics module namespace so the
-    # YAML parser can find them by string name.
     _CUSTOM = {
         "RCF_IB":       RCF_IB,
         "CSFA":         CSFA,
@@ -53,13 +52,14 @@ try:
         "ECA":          ECA,
     }
     for name, cls in _CUSTOM.items():
-        setattr(ult_modules, name, cls)
+        setattr(nn_module, name, cls)
+        setattr(tasks_module, name, cls)
+        tasks_module.__dict__[name] = cls
 
-    print("[FCA-YOLO] Custom modules registered with Ultralytics ✓")
+    print("[FCA-YOLO] Custom modules registered ✓")
 
 except ImportError as e:
-    print(f"[FCA-YOLO] Warning: ultralytics not found ({e}). "
-          "Modules are still importable for standalone use.")
+    print(f"[FCA-YOLO] Warning: ultralytics not found ({e}).")
 
 
 # ── FCA_YOLO wrapper class ────────────────────────────────────────────────
